@@ -47,7 +47,7 @@ class MapRenderer(private val context: Context) {
 
             val line = mapObjects.addPolyline(Polyline(listOf(start, end))).apply {
                 setStyle(LineStyle().setStrokeWidth(dpToPx(MapTheme.LineWidth)))
-                setStrokeColors(listOf(MapLineColor))
+                setStrokeColors(listOf(MapColors.routeLine))
             }
             polylines.add(line)
 
@@ -76,11 +76,11 @@ class MapRenderer(private val context: Context) {
         val borderWidth = dpToPx(MapTheme.TextBorderWidth)
 
         val paint = Paint().apply {
-            color = MapTextColor
+            color = MapColors.labelText
             this.textSize = textSize
             isAntiAlias = true
             textAlign = Paint.Align.CENTER
-            typeface = Typeface.DEFAULT_BOLD
+            typeface = MapTypography.typeface(Typeface.BOLD)
         }
 
         val bounds = Rect()
@@ -94,13 +94,13 @@ class MapRenderer(private val context: Context) {
         val rect = RectF(0f, 0f, width.toFloat(), height.toFloat())
 
         val bgPaint = Paint().apply {
-            color = MapTextBgColor
+            color = MapColors.labelBackground
             isAntiAlias = true
         }
         canvas.drawRoundRect(rect, cornerRadius, cornerRadius, bgPaint)
 
         val borderPaint = Paint().apply {
-            color = MapTextBorderColor
+            color = MapColors.labelBorder
             style = Paint.Style.STROKE
             strokeWidth = borderWidth
             isAntiAlias = true
